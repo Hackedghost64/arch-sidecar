@@ -1,0 +1,23 @@
+{
+  "$schema": "https://glama.ai/mcp/schema/server.json",
+  "name": "Devrith (arch-sidecar)",
+  "description": "Polyglot architectural co-processor and control plane for AI coding agents. Provides <15ms AST preflight hazard checks, instant codebase digest (<100ms), and surgical context retrieval across 6 languages.",
+  "repository": "https://github.com/Hackedghost64/arch-sidecar",
+  "homepage": "https://github.com/Hackedghost64/arch-sidecar",
+  "license": "MIT",
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "architecture",
+    "ast",
+    "codebase",
+    "refactoring",
+    "coding-agent",
+    "guardrails",
+    "preflight"
+  ],
+  "entrypoint": {
+    "command": "python3",
+    "args": ["-m", "arch_sidecar.cli", "serve"]
+  }
+}

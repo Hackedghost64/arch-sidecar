@@ -5,13 +5,19 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Python 3.9+](https://img.shields.io/badge/python-3.9+-brightgreen.svg)](https://www.python.org/)
 [![Model Context Protocol](https://img.shields.io/badge/MCP-Compatible-purple.svg)](https://modelcontextprotocol.io)
+[![Glama MCP](https://glama.ai/mcp/servers/badge)](https://glama.ai/mcp/servers?query=devrith)
 [![Tests Passing](https://img.shields.io/badge/tests-119%20passed-success.svg)](tests/)
 [![Empirical Case Study](https://img.shields.io/badge/Case%20Study-Documented-orange.svg)](CASE_STUDY.md)
+
+<p align="center">
+  <img src="assets/demo.gif" alt="Devrith arch-sidecar in action — digest, preflight check, feature planning" width="100%" />
+</p>
 
 ---
 
 > **70% fewer agent tool calls · 40% faster completions · <15ms static preflight · Zero exploratory file reads**
 >
+> Compatible with **Claude Code**, **Cursor**, **Windsurf**, **Gemini CLI**, and **Antigravity**.  
 > Empirical benchmarks across 37,005 LOC (pre-registered). [Read the full data →](CASE_STUDY.md)
 
 ---

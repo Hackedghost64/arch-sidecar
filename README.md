@@ -69,6 +69,25 @@ agy skill install devrith
 
 Or find it at: **[agensi.io → Devrith](https://www.agensi.io)**
 
+### 🛡️ Drop-in GitHub Action (CI PR Guard)
+
+Add Devrith to any repository's CI in seconds. It runs in under 15 seconds, predicts PR blast radius against `main`, and catches breaking AST hazards before merging:
+
+```yaml
+# .github/workflows/devrith.yml
+name: Devrith Architectural Guard
+on: [pull_request, push]
+
+jobs:
+  guard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: Hackedghost64/arch-sidecar@main
+```
+
 ---
 
 ## 🏢 Devrith Team — Coming Soon

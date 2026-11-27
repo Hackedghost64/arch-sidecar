@@ -1,0 +1,23 @@
+name: Devrith CI Guard
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  arch-guard:
+    name: Architectural & Impact Preflight
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Run Devrith Architectural Guard
+        uses: ./
+        with:
+          path: '.'
+          base: ${{ github.base_ref || 'main' }}

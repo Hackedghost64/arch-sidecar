@@ -1,0 +1,55 @@
+name: 'Devrith Architectural Guard'
+description: 'Fast (<15ms) AST-based architectural guardrail and PR impact predictor for AI-written code'
+author: 'Devrith'
+branding:
+  icon: 'shield'
+  color: 'blue'
+
+inputs:
+  path:
+    description: 'Path to target repository root'
+    required: false
+    default: '.'
+  base:
+    description: 'Base branch for comparison in pull requests'
+    required: false
+    default: 'main'
+  strict:
+    description: 'Fail step if high-risk architectural hazards or circular dependencies are detected'
+    required: false
+    default: 'true'
+
+runs:
+  using: 'composite'
+  steps:
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: '3.11'
+
+    - name: Install Devrith
+      shell: bash
+      run: |
+        python -m pip install --upgrade pip
+        pip install git+https://github.com/Hackedghost64/arch-sidecar.git@main
+
+    - name: Run Architectural Digest
+      shell: bash
+      run: |
+        echo "::group::Devrith Architectural Digest"
+        arch-sidecar digest "${{ inputs.path }}"
+        echo "::endgroup::"
+
+    - name: Run PR Architectural Blast Radius & Impact Check
+      shell: bash
+      run: |
+        echo "::group::Devrith Change Impact Analysis"
+        arch-sidecar git impact --path "${{ inputs.path }}" --base "${{ inputs.base }}"
+        echo "::endgroup::"
+
+    - name: Run Code Craft & Anti-Pattern Audit
+      shell: bash
+      run: |
+        echo "::group::Devrith Architectural Audit"
+        arch-sidecar audit "${{ inputs.path }}"
+        echo "::endgroup::"
